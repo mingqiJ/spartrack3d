@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SparTrack3D: a 3D point tracker that keeps tracking points through long, complete occlusions.">
+  <meta property="og:title" content="SparTrack3D: Spatial Attention Distributions for Robust Tracking in 3D"/>
+  <meta property="og:description" content="A 3D point tracker that keeps tracking points through long, complete occlusions."/>
+  <meta property="og:url" content="https://mingqij.github.io/spartrack3d/"/>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="3D point tracking, occlusion, object permanence, 4D reconstruction">
+
+  <title>SparTrack3D: Spatial Attention Distributions for Robust Tracking in 3D</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/index.js"></script>
+  <script src="static/js/compare.js"></script>
+  <style>
+    .placeholder {
+      background: #f0f0f0; border: 2px dashed #bbb; color: #888;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 280px; border-radius: 8px; font-size: 1.1rem;
+    }
+    html { font-size: 15px; }
+    .publication-title { font-size: 2.6rem !important; }
+    .publication-authors { font-size: 1.05rem !important; }
+    .content p, .subtitle { font-size: 1rem; }
+    .teaser-lead { max-width: 860px; margin: 0 auto 1rem auto; font-size: 1.1rem; }
+    .teaser-legend { max-width: 960px; margin: 0.75rem auto 0 auto; font-size: 0.9rem; color: #555; text-align: justify; }
+    .compare-videos video { width: 100%; border-radius: 6px; display: block; }
+    .baseline-buttons { margin-top: 0.75rem; }
+    .baseline-label { font-weight: 600; margin-right: 0.5rem; vertical-align: middle; }
+    .compare-row { display: flex; align-items: center; gap: 0.5rem; }
+    .compare-row .compare-videos { flex: 1; margin-bottom: 0 !important; }
+    .scene-arrow { border: none; background: #e8e8e8; color: #444; width: 36px; height: 36px; border-radius: 50%;
+                   font-size: 1rem; cursor: pointer; flex-shrink: 0; }
+    .scene-arrow:hover { background: #363636; color: #fff; }
+    .scene-counter { color: #888; font-size: 0.9rem; margin: 0.5rem 0 0 0 !important; }
+  </style>
+</head>
+<body>
+
+<!-- Title -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">SparTrack3D: Spatial Attention Distributions<br>for Robust Tracking in 3D</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Under Review</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://mingqij.github.io/" target="_blank">Mingqi Jiang</a><sup>1,2</sup>,</span>
+            <span class="author-block"><a href="https://www.linkedin.com/in/aravindhan-k-krishnan-889961b5/" target="_blank">Aravindhan K Krishnan</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://nileshsuri.github.io/" target="_blank">Nilesh Suriyarachchi</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://www.linkedin.com/in/omidg/" target="_blank">Omid Alizadeh</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://web.engr.oregonstate.edu/~lif/" target="_blank">Li Fuxin</a><sup>&dagger;1</sup>,</span>
+            <span class="author-block"><a href="https://lucacarlone.mit.edu/" target="_blank">Luca Carlone</a><sup>&dagger;2,3</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Oregon State University</span>&nbsp;&nbsp;
+            <span class="author-block"><sup>2</sup>Amazon</span>&nbsp;&nbsp;
+            <span class="author-block"><sup>3</sup>MIT</span>
+            <br><span class="author-block is-size-6"><sup>&dagger;</sup>Equal advising</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv (Coming Soon)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code (Coming Soon)</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser -->
+<section class="hero teaser">
+  <div class="container is-max-widescreen">
+    <div class="hero-body">
+      <p class="has-text-centered teaser-lead">
+        <strong>Tracking points with object permanence.</strong>
+        Long, complete occlusions in a casual phone video.
+      </p>
+      <video id="teaser" autoplay muted loop playsinline controls preload="auto"
+             poster="static/images/teaser_poster.jpg" style="width: 100%; border-radius: 8px;">
+        <source src="static/videos/teaser.mp4" type="video/mp4">
+      </video>
+      <p class="teaser-legend">
+        <strong>Center:</strong> 3D tracks of SparTrack3D drawn over the scene point cloud; the colored dots are the tracked points on each object.
+        <strong>Left:</strong> top-down close-ups inside each container, showing where the hidden object is.
+        <strong>Top right:</strong> input video. <strong>Bottom:</strong> event timeline.
+        <strong>End:</strong> summary of where every object is, with each object's 3D path drawn as a colored line.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Tracking points in 3D through occlusion remains challenging. 2D point trackers follow points through occlusions,
+            but cannot recover the 3D position of a hidden point. 3D trackers and feedforward 4D reconstruction models locate
+            points from image features, so once a point is hidden their predictions drift onto the occluder. Standard evaluation
+            rarely exposes this failure: the standard metrics score 3D positions only on visible frames, and most occluded points
+            in the standard benchmarks are static background or are hidden only briefly. We address both the tracker and its
+            evaluation. We propose SparTrack3D, a new 3D point tracker that jointly predicts each point's position and a spatial
+            attention distribution over the surrounding 3D space to guide neighborhood attention. To evaluate tracking through
+            occlusion, we extend the standard 3D tracking metrics to occluded frames and build a benchmark in the BEHAVIOR-1K
+            simulator, in which a robot puts objects into containers and closes them, hiding the objects for long periods.
+            On the full TAPVid-3D benchmark, Dynamic Replica, and BEHAVIOR-1K, SparTrack3D sets a new state of the art on both
+            visible and occluded points, with the largest gains on occluded points.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Method -->
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <div class="columns is-vcentered">
+      <div class="column is-two-fifths">
+        <img src="static/images/overview.jpg" alt="SparTrack3D overview" style="width: 100%;">
+      </div>
+      <div class="column has-text-justified">
+        <p>
+          Overview. A frozen geometry foundation backbone outputs pointmaps and we extract features of each point via a trainable feature head from the backbone, which form a feature cloud per frame. A query can be a pixel at any frame (circles, top). Each query pixel is lifted to 3D in its frame and copied to all frames as the initial trajectory (circles on the feature clouds).
+        </p>
+        <p>
+          Our main contribution is in the track refinement stage, where each refinement iteration applies distribution-guided 3D neighborhood attention and the update transformer, which predicts position, visibility, dynamic probability, and spatial attention distribution.
+        </p>
+        <p>
+          Bottom: spatial attention distributions of six tracks at three frames. Left: in the next iteration, the spatial attention distribution reweights the target bag of the distribution-guided 3D neighborhood attention.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparisons -->
+<section class="section hero is-light">
+  <div class="container is-max-widescreen content">
+    <h2 class="title is-3 has-text-centered">TAPVid-3D</h2>
+    <p class="has-text-centered">Results on the three subsets of TAPVid-3D.</p>
+    <div class="compare-block" id="compare-tapvid" data-scenes="TAPVid3D_ADT,TAPVid3D_DriveTrack,TAPVid3D_PanopticStudio">
+      <div class="compare-row">
+        <button class="scene-arrow scene-prev" aria-label="Previous scene">&#10094;</button>
+      <div class="columns is-mobile is-variable is-1 compare-videos">
+        <div class="column"><video class="v-input" muted loop playsinline preload="auto" controls></video></div>
+        <div class="column"><video class="v-baseline" muted loop playsinline preload="auto" controls></video></div>
+        <div class="column"><video class="v-ours" muted loop playsinline preload="auto" controls autoplay></video></div>
+      </div>
+        <button class="scene-arrow scene-next" aria-label="Next scene">&#10095;</button>
+      </div>
+      <p class="has-text-centered scene-counter"></p>
+      <div class="has-text-centered baseline-buttons">
+        <span class="baseline-label">Baseline:</span>
+        <div class="buttons has-addons is-centered is-inline-flex">
+          <button class="button is-small is-rounded is-selected is-dark" data-baseline="TAPIP3D">TAPIP3D</button>
+          <button class="button is-small is-rounded" data-baseline="TrackEverything">TrackEverything</button>
+          <button class="button is-small is-rounded" data-baseline="Point4D">Point4D</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-widescreen content">
+    <h2 class="title is-3 has-text-centered">Tracking Through Occlusion</h2>
+    <p class="has-text-centered">BEHAVIOR-1K: a robot puts objects into a container and closes it, hiding the objects for long periods.</p>
+    <div class="compare-block" id="compare-behavior" data-scenes="BEHAVIOR1K_Drawer,BEHAVIOR1K_BuiltinFridge,BEHAVIOR1K_Washer">
+      <div class="compare-row">
+        <button class="scene-arrow scene-prev" aria-label="Previous scene">&#10094;</button>
+      <div class="columns is-mobile is-variable is-1 compare-videos">
+        <div class="column"><video class="v-input" muted loop playsinline preload="auto" controls></video></div>
+        <div class="column"><video class="v-baseline" muted loop playsinline preload="auto" controls></video></div>
+        <div class="column"><video class="v-ours" muted loop playsinline preload="auto" controls autoplay></video></div>
+      </div>
+        <button class="scene-arrow scene-next" aria-label="Next scene">&#10095;</button>
+      </div>
+      <p class="has-text-centered scene-counter"></p>
+      <div class="has-text-centered baseline-buttons">
+        <span class="baseline-label">Baseline:</span>
+        <div class="buttons has-addons is-centered is-inline-flex">
+          <button class="button is-small is-rounded is-selected is-dark" data-baseline="TAPIP3D">TAPIP3D</button>
+          <button class="button is-small is-rounded" data-baseline="TrackEverything">TrackEverything</button>
+          <button class="button is-small is-rounded" data-baseline="Point4D">Point4D</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>Coming soon.</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>
+            which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

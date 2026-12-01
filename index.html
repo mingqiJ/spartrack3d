@@ -35,6 +35,7 @@
     .content p, .subtitle { font-size: 1rem; }
     .teaser-lead { max-width: 860px; margin: 0 auto 1rem auto; font-size: 1.1rem; }
     .teaser-legend { max-width: 960px; margin: 0.75rem auto 0 auto; font-size: 0.9rem; color: #555; text-align: justify; }
+    .video-title { text-align: center; font-size: 1.05rem; margin-bottom: 0.3rem !important; }
     .compare-videos video { width: 100%; border-radius: 6px; display: block; }
     .baseline-buttons { margin-top: 0.75rem; }
     .baseline-label { font-weight: 600; margin-right: 0.5rem; vertical-align: middle; }
@@ -178,9 +179,9 @@
       <div class="compare-row">
         <button class="scene-arrow scene-prev" aria-label="Previous scene">&#10094;</button>
       <div class="columns is-mobile is-variable is-1 compare-videos">
-        <div class="column"><video class="v-input" muted loop playsinline preload="auto" controls></video></div>
-        <div class="column"><video class="v-baseline" muted loop playsinline preload="auto" controls></video></div>
-        <div class="column"><video class="v-ours" muted loop playsinline preload="auto" controls autoplay></video></div>
+        <div class="column"><video class="v-input" muted loop playsinline preload="metadata" controls></video></div>
+        <div class="column"><video class="v-baseline" muted loop playsinline preload="metadata" controls></video></div>
+        <div class="column"><video class="v-ours" muted loop playsinline preload="metadata" controls></video></div>
       </div>
         <button class="scene-arrow scene-next" aria-label="Next scene">&#10095;</button>
       </div>
@@ -205,9 +206,9 @@
       <div class="compare-row">
         <button class="scene-arrow scene-prev" aria-label="Previous scene">&#10094;</button>
       <div class="columns is-mobile is-variable is-1 compare-videos">
-        <div class="column"><video class="v-input" muted loop playsinline preload="auto" controls></video></div>
-        <div class="column"><video class="v-baseline" muted loop playsinline preload="auto" controls></video></div>
-        <div class="column"><video class="v-ours" muted loop playsinline preload="auto" controls autoplay></video></div>
+        <div class="column"><video class="v-input" muted loop playsinline preload="metadata" controls></video></div>
+        <div class="column"><video class="v-baseline" muted loop playsinline preload="metadata" controls></video></div>
+        <div class="column"><video class="v-ours" muted loop playsinline preload="metadata" controls></video></div>
       </div>
         <button class="scene-arrow scene-next" aria-label="Next scene">&#10095;</button>
       </div>
@@ -218,6 +219,31 @@
           <button class="button is-small is-rounded is-selected is-dark" data-baseline="TAPIP3D">TAPIP3D</button>
           <button class="button is-small is-rounded" data-baseline="TrackEverything">TrackEverything</button>
           <button class="button is-small is-rounded" data-baseline="Point4D">Point4D</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-widescreen content">
+    <h2 class="title is-3 has-text-centered">Generalization to Real Videos</h2>
+    <p class="has-text-centered">Long, casual handheld phone videos in which objects are put into containers and hidden.</p>
+    <div class="compare-block" id="compare-real" data-scenes="Real_IMG_4349,Real_IMG_4377">
+      <div class="compare-row">
+        <button class="scene-arrow scene-prev" aria-label="Previous video">&#10094;</button>
+      <div class="columns is-mobile is-variable is-1 compare-videos">
+        <div class="column"><p class="video-title label-baseline">TAPIP3D</p><video class="v-baseline" muted loop playsinline preload="metadata" controls></video></div>
+        <div class="column"><p class="video-title"><strong>SparTrack3D (Ours)</strong></p><video class="v-ours" muted loop playsinline preload="metadata" controls></video></div>
+      </div>
+        <button class="scene-arrow scene-next" aria-label="Next video">&#10095;</button>
+      </div>
+      <p class="has-text-centered scene-counter"></p>
+      <div class="has-text-centered baseline-buttons">
+        <span class="baseline-label">Baseline:</span>
+        <div class="buttons has-addons is-centered is-inline-flex">
+          <button class="button is-small is-rounded is-selected is-dark" data-baseline="TAPIP3D">TAPIP3D</button>
+          <button class="button is-small is-rounded" data-baseline="TrackEverything">TrackEverything</button>
         </div>
       </div>
     </div>

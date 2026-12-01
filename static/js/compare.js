@@ -4,7 +4,9 @@
   const BASE = 'static/videos/compare/';
   const FILES = { input: 'Input_with_GT', ours: 'SparTrack3D_ours' };
 
-  function src(scene, name) { return BASE + scene + '/' + name + '.mp4'; }
+  // Files reused from elsewhere on the page (avoids storing the same video twice).
+  const REUSE = { 'Real_IMG_4349/SparTrack3D_ours': 'static/videos/teaser.mp4' };
+  function src(scene, name) { return REUSE[scene + '/' + name] || (BASE + scene + '/' + name + '.mp4'); }
 
   function setup(block) {
     const vInput = block.querySelector('video.v-input');
@@ -18,7 +20,7 @@
 
     // All three videos stay in sync: whichever one the user plays, pauses,
     // or seeks drives the other two. `busy` stops events from echoing back.
-    const all = [vInput, vBase, vOurs];
+    const all = [vInput, vBase, vOurs].filter(Boolean);  // Input column is optional
     let busy = false;
     function others(v) { return all.filter(x => x !== v); }
     function guarded(fn) { if (busy) return; busy = true; try { fn(); } finally { setTimeout(() => { busy = false; }, 300); } }
@@ -33,7 +35,7 @@
     // Ours is the reference clock for small drift during normal playback.
     vOurs.addEventListener('timeupdate', () => {
       if (busy || vOurs.paused) return;
-      const drifted = [vInput, vBase].filter(v => v.readyState >= 1 && Math.abs(v.currentTime - vOurs.currentTime) > 0.15);
+      const drifted = [vInput, vBase].filter(v => v && v.readyState >= 1 && Math.abs(v.currentTime - vOurs.currentTime) > 0.15);
       if (drifted.length) guarded(() => drifted.forEach(v => { v.currentTime = vOurs.currentTime; }));
     });
 
@@ -48,10 +50,10 @@
 
     function loadScene() {
       counter.textContent = (idx + 1) + ' / ' + scenes.length;
-      load(vInput, src(scene, FILES.input), 0);
+      if (vInput) load(vInput, src(scene, FILES.input), 0);
       load(vBase, src(scene, baseline), 0);
       load(vOurs, src(scene, FILES.ours), 0);
-      vOurs.play().catch(() => {});
+      if (visible) vOurs.play().catch(() => {});
     }
 
     function go(step) {
@@ -67,9 +69,18 @@
         block.querySelectorAll('.baseline-buttons .button').forEach(x => x.classList.remove('is-selected', 'is-dark'));
         btn.classList.add('is-selected', 'is-dark');
         baseline = btn.dataset.baseline;
+        const lbl = block.querySelector('.label-baseline');
+        if (lbl) lbl.textContent = btn.textContent;
         load(vBase, src(scene, baseline), vOurs.currentTime);
       });
     });
+
+    // Only play while the block is on screen, so off-screen videos don't download and decode.
+    let visible = false;
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (visible) vOurs.play().catch(() => {}); else vOurs.pause();
+    }, { threshold: 0.25 }).observe(block);
 
     loadScene();
   }
